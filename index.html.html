@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victor Otieno | Business Analytics Professional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #134e5e 0%, #71b280 100%);
+            --secondary-gradient: linear-gradient(135deg, #2d5a27 0%, #5f9341 100%);
+            --accent-gradient: linear-gradient(135deg, #c9b037 0%, #f4e04d 100%);
+            --emerald-gradient: linear-gradient(135deg, #0f7b0f 0%, #50c878 100%);
+            --dark-gradient: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --text-primary: #1a202c;
+            --text-light: #ffffff;
+            --text-secondary: #4a5568;
+            --bg-light: #f8fffe;
+            --bg-white: #ffffff;
+            --shadow-light: 0 4px 12px rgba(19, 78, 94, 0.08);
+            --shadow: 0 10px 30px rgba(19, 78, 94, 0.12);
+            --shadow-hover: 0 20px 50px rgba(19, 78, 94, 0.18);
+            --border-radius: 16px;
+            --gold: #c9b037;
+            --emerald: #50c878;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(80, 200, 120, 0.1);
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent-gradient);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(201, 176, 55, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(80, 200, 120, 0.1) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            color: var(--text-light);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 4.5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: slideUp 1s ease 0.5s forwards;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 600;
+            opacity: 0;
+            animation: slideUp 1s ease 0.7s forwards;
+        }
+
+        .hero .description {
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            opacity: 0;
+            animation: slideUp 1s ease 0.9s forwards;
+        }
+
+        .hero-image {
+            text-align: center;
+            opacity: 0;
+            animation: slideUp 1s ease 1.1s forwards;
+            position: relative;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.3;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-image img {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.03);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: slideUp 1s ease 1.3s forwards;
+        }
+
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            color: var(--text-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 4rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--bg-light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 5rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+
+        .about-image-container {
+            position: relative;
+        }
+
+        .about-image-container::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            background: var(--emerald-gradient);
+            border-radius: var(--border-radius);
+            z-index: -1;
+        }
+
+        .about-image-container img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+        }
+
+        .about-text p {
+            margin-bottom: 1.8rem;
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .credentials {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .credential-badge {
+            background: var(--accent-gradient);
+            color: var(--text-primary);
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--emerald);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-8px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--emerald-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-top: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        /* Education Section */
+        .education {
+            background: var(--bg-white);
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 3rem;
+        }
+
+        .education-card {
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-left: 6px solid var(--gold);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .education-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--accent-gradient);
+            opacity: 0.1;
+            border-radius: 0 var(--border-radius) 0 100px;
+        }
+
+        .education-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .education-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .education-logo {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .education-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .education-info .institution {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .gpa {
+            background: var(--accent-gradient);
+            color: var(--text-primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 700;
+            display: inline-block;
+            margin: 1.5rem 0;
+        }
+
+        .achievement-highlight {
+            background: var(--emerald-gradient);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: var(--bg-light);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .skill-category {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--emerald);
+        }
+
+        .skill-category:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .skill-category h3 {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 700;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .skill-tag {
+            background: var(--emerald-gradient);
+            color: white;
+            padding: 0.7rem 1.3rem;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.08);
+        }
+
+        /* Experience Section */
+        .experience {
+            background: var(--bg-white);
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 4rem;
+            background: var(--bg-white);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-left: 3rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -4rem;
+            top: 3rem;
+            width: 18px;
+            height: 18px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: var(--shadow-light);
+        }
+
+        .timeline-date {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: var(--emerald-gradient);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .timeline-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .timeline-company {
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .timeline-description {
+            line-height: 1.8;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background: var(--bg-light);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .portfolio-item {
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .portfolio-header {
+            height: 200px;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .portfolio-content {
+            padding: 2rem;
+        }
+
+        .portfolio-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-company {
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .portfolio-tag {
+            background: var(--emerald-gradient);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .upload-section {
+            text-align: center;
+            padding: 3rem;
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 2px dashed var(--emerald);
+        }
+
+        .upload-btn {
+            background: var(--emerald-gradient);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Achievements Section */
+        .achievements {
+            background: var(--bg-white);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .achievement-card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .achievement-header {
+            height: 180px;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 4rem;
+        }
+
+        .achievement-content {
+            padding: 2.5rem;
+        }
+
+        .achievement-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .achievement-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .achievement-metric {
+            background: var(--emerald-gradient);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 700;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--dark-gradient);
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .contact .section-title {
+            color: var(--text-light);
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-description {
+            font-size: 1.3rem;
+            margin-bottom: 4rem;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .contact-item .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .contact-item a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .contact-item a:hover {
+            opacity: 0.8;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 968px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+            }
+
+            .hero-image img {
+                width: 300px;
+                height: 300px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .education-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .timeline {
+                padding-left: 2rem;
+            }
+
+            .timeline-item {
+                margin-left: 2rem;
+            }
+
+            .timeline-item::before {
+                left: -3rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 250px;
+                justify-content: center;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--emerald-gradient);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">Victor Otieno</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Victor Ouma Otieno</h1>
+                <p class="subtitle">MS in Business Analytics | aCAP Certified Professional</p>
+                <p class="description">
+                    I help companies make smarter decisions by turning their data into clear, actionable insights. With my Master's degree from USC and six years of hands-on experience, I specialize in finding the story your numbers are telling and translating it into strategies that drive real business results.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#portfolio" class="btn btn-primary">See My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Let's Talk</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://via.placeholder.com/380x380/134e5e/ffffff?text=VO" alt="Victor Otieno - Business Analytics Professional" style="width: 380px; height: 380px; border-radius: 50%; object-fit: cover; border: 6px solid rgba(255, 255, 255, 0.3); box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title fade-in">My Story</h2>
+            <div class="about-content fade-in">
+                <div class="about-image-container">
+                    <img src="https://via.placeholder.com/400x450/50c878/ffffff?text=Victor+Otieno" alt="Victor Otieno Professional" style="width: 100%; height: 450px; object-fit: cover; border-radius: 16px; box-shadow: 0 10px 30px rgba(19, 78, 94, 0.12);">
+                </div>
+                <div class="about-text">
+                    <h3>Turning Numbers Into Business Success</h3>
+                    <p>
+                        I grew up in Kenya, where I learned that every number tells a story. After earning my commerce degree and working with companies across East Africa, I knew I wanted to dig deeper into what data could reveal about business performance. That's what brought me to the University of South Carolina to pursue my Master's in Business Analytics.
+                    </p>
+                    <p>
+                        What sets me apart is my ability to bridge two worlds. I can build complex forecasting models that predict outcomes with over 95% accuracy, but I can also sit in a boardroom and explain what those numbers mean for your bottom line in plain English. Whether it's helping a hotel chain reduce costs by 20% or building dashboards that save teams 30% of their time, I focus on results that matter.
+                    </p>
+                    <p>
+                        As a certified Associate Analytics Professional through INFORMS, I bring both the technical skills and the business understanding that companies need. I don't just crunch numbers – I help organizations understand what their data is trying to tell them and how to act on it.
+                    </p>
+                    <div class="credentials">
+                        <span class="credential-badge">MS Business Analytics</span>
+                        <span class="credential-badge">aCAP Certified</span>
+                        <span class="credential-badge">6+ Years Experience</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stats fade-in">
+                <div class="stat-item">
+                    <div class="stat-number">95.6%</div>
+                    <div class="stat-label">Forecasting Accuracy Achieved</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">$350K</div>
+                    <div class="stat-label">Investment Gains Generated</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">30%</div>
+                    <div class="stat-label">Average Efficiency Improvement</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">27</div>
+                    <div class="stat-label">Districts Analyzed</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education">
+        <div class="container">
+            <h2 class="section-title fade-in">Education & Credentials</h2>
+            <div class="education-grid fade-in">
+                <div class="education-card">
+                    <div class="education-header">
+                        <div class="education-logo">USC</div>
+                        <div class="education-info">
+                            <h3>Master of Science in Business Analytics</h3>
+                            <div class="institution">University of South Carolina, Moore School of Business</div>
+                        </div>
+                    </div>
+                    <div class="gpa">GPA: 3.7/4.0</div>
+                    <p><strong>Focus Area:</strong> Financial Analytics</p>
+                    <p><strong>Timeline:</strong> August 2024 - May 2025</p>
+                    <div class="achievement-highlight">
+                        🏆 Investment Management Competition Winner: Turned $1 million into $1.35 million in just 6 weeks (35% return)
+                    </div>
+                </div>
+                <div class="education-card">
+                    <div class="education-header">
+                        <div class="education-logo">MU</div>
+                        <div class="education-info">
+                            <h3>Bachelor of Commerce in Finance</h3>
+                            <div class="institution">Machakos University, Kenya</div>
+                        </div>
+                    </div>
+                    <div class="gpa">GPA: 3.42/4.0</div>
+                    <p><strong>Timeline:</strong> September 2013 - December 2017</p>
+                    <div class="achievement-highlight">
+                        🥈 Nairobi Capital Markets Challenge: Finished 1st Runner-Up with 47.36% portfolio return among all Kenyan universities
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title fade-in">What I Bring to the Table</h2>
+            <div class="skills-grid fade-in">
+                <div class="skill-category">
+                    <h3>📊 Data Analysis & Programming</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">R</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">SAS</span>
+                        <span class="skill-tag">SPSS</span>
+                        <span class="skill-tag">Pandas</span>
+                        <span class="skill-tag">Scikit-learn</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>📈 Business Intelligence</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">DAX</span>
+                        <span class="skill-tag">Power Query</span>
+                        <span class="skill-tag">Advanced Excel</span>
+                        <span class="skill-tag">ETL Processes</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>🎯 Predictive Analytics</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Forecasting Models</span>
+                        <span class="skill-tag">Time Series Analysis</span>
+                        <span class="skill-tag">Regression Analysis</span>
+                        <span class="skill-tag">Statistical Modeling</span>
+                        <span class="skill-tag">Machine Learning</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>💰 Financial Analytics</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">@Risk Analysis</span>
+                        <span class="skill-tag">Excel Solver</span>
+                        <span class="skill-tag">PowerPivot</span>
+                        <span class="skill-tag">Risk Management</span>
+                        <span class="skill-tag">Investment Analysis</span>
+                        <span class="skill-tag">Financial Modeling</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2 class="section-title fade-in">Where I've Made an Impact</h2>
+            <div class="timeline fade-in">
+                <div class="timeline-item">
+                    <div class="timeline-date">Sept 2024 - Present</div>
+                    <div class="timeline-title">Lead Data Analyst</div>
+                    <div class="timeline-company">Healthy Learners Project | Columbia, SC</div>
+                    <div class="timeline-description">
+                        When 27 school districts needed to better plan their health services, I built a forecasting system that could predict demand for dental, vision, and hearing care with 95.6% accuracy. The Python-based model I created helps schools know exactly when and where to send their health teams, eliminating wasted trips and ensuring kids get care when they need it. The result? 23% better efficiency in just four months.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Aug 2024 - Present</div>
+                    <div class="timeline-title">Financial Strategy Analyst</div>
+                    <div class="timeline-company">USC Moore Data Lab | Columbia, SC</div>
+                    <div class="timeline-description">
+                        Working directly with Fortune 500 companies and government agencies, I dig into their financial data to find patterns and opportunities they're missing. My automated reporting systems have cut manual work by 30%, freeing up teams to focus on strategy instead of spreadsheets. Every project focuses on one thing: helping leadership make better decisions faster.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Mar 2020 - Oct 2023</div>
+                    <div class="timeline-title">Inventory Strategy Analyst</div>
+                    <div class="timeline-company">Continental Inn Hotel Ltd | Nairobi, Kenya</div>
+                    <div class="timeline-description">
+                        The hotel was constantly running out of supplies or buying too much of the wrong things. I built forecasting models that predicted exactly what they'd need and when. The result? They cut inventory costs by 20% in eight months and never ran out of essentials again. This work earned me Employee of the Year recognition.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Oct 2018 - Feb 2020</div>
+                    <div class="timeline-title">Sales Strategy Analyst</div>
+                    <div class="timeline-company">Al Meerath Motors Company | Nairobi, Kenya</div>
+                    <div class="timeline-description">
+                        Car sales were unpredictable, making it hard for dealers to plan inventory and marketing. Using R programming, I built models that could predict sales trends months in advance. My Tableau dashboards helped dealers and fleet owners work together more effectively, driving revenue up 16% over 12 months.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2 class="section-title fade-in">My Work</h2>
+            <div class="portfolio-grid fade-in">
+                <div class="portfolio-item">
+                    <div class="portfolio-header">📊</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Healthcare Demand Forecasting System</h3>
+                        <div class="portfolio-company">Healthy Learners Project</div>
+                        <p>Built a Python-based forecasting system that predicts health service demand across 27 school districts with 95.6% accuracy.</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Python</span>
+                            <span class="portfolio-tag">Power BI</span>
+                            <span class="portfolio-tag">Time Series</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-header">💼</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Investment Portfolio Optimization</h3>
+                        <div class="portfolio-company">USC Investment Competition</div>
+                        <p>Developed trading strategies that generated 35% returns in 6 weeks, turning $1M into $1.35M through risk-managed investments.</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Financial Modeling</span>
+                            <span class="portfolio-tag">Risk Analysis</span>
+                            <span class="portfolio-tag">Excel</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-header">🏨</div>
+                    <div class="portfolio-content">
+                        <h3 class="portfolio-title">Hotel Inventory Optimization</h3>
+                        <div class="portfolio-company">Continental Inn Hotel</div>
+                        <p>Created predictive models that reduced inventory costs by 20% while eliminating stockouts across hotel operations.</p>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Forecasting</span>
+                            <span class="portfolio-tag">Power BI</span>
+                            <span class="portfolio-tag">Cost Optimization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="upload-section fade-in">
+                <h3>Upload Additional Portfolio Items</h3>
+                <p>Add new projects, reports, or case studies to showcase your latest work</p>
+                <input type="file" id="portfolioUpload" multiple accept=".pdf,.ppt,.pptx,.doc,.docx" style="display:none;">
+                <button class="upload-btn" onclick="document.getElementById('portfolioUpload').click();">
+                    📁 Add Portfolio Item
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements">
+        <div class="container">
+            <h2 class="section-title fade-in">Proven Results</h2>
+            <div class="achievements-grid fade-in">
+                <div class="achievement-card">
+                    <div class="achievement-header">🎯</div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">Healthy Learners Project: Service Optimization</h3>
+                        <p class="achievement-description">
+                            Developed the first comprehensive forecasting system for pediatric health services across South Carolina school districts, enabling proactive resource allocation and eliminating service gaps.
+                        </p>
+                        <div class="achievement-metric">95.6% Accuracy | 23% Efficiency Gain</div>
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-header">💰</div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">USC Investment Competition: Portfolio Excellence</h3>
+                        <p class="achievement-description">
+                            Outperformed 200+ MBA and graduate student competitors by generating exceptional returns through systematic risk management and strategic asset allocation.
+                        </p>
+                        <div class="achievement-metric">35% Return | Grade A Performance</div>
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-header">🏨</div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">Continental Inn: Inventory Revolution</h3>
+                        <p class="achievement-description">
+                            Transformed hotel supply chain management through predictive analytics, eliminating waste while ensuring optimal stock levels across all property locations.
+                        </p>
+                        <div class="achievement-metric">20% Cost Reduction | Employee of Year</div>
+                    </div>
+                </div>
+                <div class="achievement-card">
+                    <div class="achievement-header">🚗</div>
+                    <div class="achievement-content">
+                        <h3 class="achievement-title">Al Meerath Motors: Sales Forecasting System</h3>
+                        <p class="achievement-description">
+                            Built comprehensive sales prediction models that revolutionized dealer inventory planning and customer relationship management for Kenya's automotive sector.
+                        </p>
+                        <div class="achievement-metric">16% Revenue Growth | Market Leadership</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title fade-in">Let's Work Together</h2>
+            <p class="contact-description fade-in">
+                Have a data challenge that needs solving? Looking for someone who can turn your numbers into clear business strategies? I'd love to hear about your project and discuss how I can help.
+            </p>
+            <div class="contact-info fade-in">
+                <div class="contact-item">
+                    <div class="icon">📧</div>
+                    <h3>Email Me</h3>
+                    <a href="mailto:victorotieno7769@gmail.com">victorotieno7769@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">📱</div>
+                    <h3>Call Me</h3>
+                    <a href="tel:+18034708865">+1 (803) 470-8865</a>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">💼</div>
+                    <h3>Connect on LinkedIn</h3>
+                    <a href="https://www.linkedin.com/in/victorotienousc" target="_blank">View My Profile</a>
+                </div>
+                <div class="contact-item">
+                    <div class="icon">📍</div>
+                    <h3>Location</h3>
+                    <span>Columbia, South Carolina, USA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Enhanced navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Portfolio upload functionality
+        document.getElementById('portfolioUpload').addEventListener('change', function(e) {
+            const files = e.target.files;
+            if (files.length > 0) {
+                alert(`Selected ${files.length} file(s) for upload. In a real implementation, these would be uploaded to your server.`);
+            }
+        });
+
+        // Enhanced interactive hover effects
+        document.querySelectorAll('.achievement-card, .skill-category, .stat-item, .education-card, .timeline-item, .portfolio-item').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                if (this.classList.contains('timeline-item')) {
+                    this.style.transform = 'translateX(15px) scale(1.02)';
+                } else {
+                    this.style.transform = 'translateY(-12px) scale(1.02)';
+                }
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                if (this.classList.contains('timeline-item')) {
+                    this.style.transform = 'translateX(0) scale(1)';
+                } else {
+                    this.style.transform = 'translateY(0) scale(1)';
+                }
+            });
+        });
+
+        // Performance optimization
+        if ('IntersectionObserver' in window) {
+            const lazyAnimations = document.querySelectorAll('.fade-in');
+            const animationObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        animationObserver.unobserve(entry.target);
+                    }
+                });
+            });
+
+            lazyAnimations.forEach(element => {
+                animationObserver.observe(element);
+            });
+        }
+
+        // Add dynamic skill tag interactions
+        document.querySelectorAll('.skill-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                this.style.transform = 'scale(1.15)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 200);
+            });
+        });
+
+        // Load actual images
+        window.addEventListener('load', function() {
+            // Try to load your actual images
+            const heroImg = document.querySelector('.hero-image img');
+            const aboutImg = document.querySelector('.about-image-container img');
+            
+            // Replace these URLs with your actual image URLs
+            heroImg.src = 'path/to/your/hero-image.jpg';
+            aboutImg.src = 'path/to/your/about-image.jpg';
+        });
+    </script>
+</body>
+</html>
